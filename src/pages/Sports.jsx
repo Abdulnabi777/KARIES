@@ -9,7 +9,7 @@ export default function Sports() {
         crumb="Sports"
         title="Empowering Sports and Games at KAR IES"
         text="KAR IES is committed to advancing the growth in Sports and Games. Our aim is to bring back the glory of physical presence in games and sports thus helping the youth to be stronger, healthy and contribute to the National by exceling. The meritorious Sports and Games Personnel will be identified, trained and sponsored to participate in State, National and International Levels."
-        image="/sports-hero.jpg"
+        video="/sports-video.mp4"
       />
 
       <section className="section">

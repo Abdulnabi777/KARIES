@@ -9,7 +9,7 @@ const TABS = ['All', 'Education', 'Sports', 'Corporate & CSR']
 
 const SLIDES = [
   {
-    id: 'sports',
+    id: 'hero',
     video: '/hero-video.mp4',
     pillIcon: 'star',
     pillText: 'Academic · Sports · Athletics',
@@ -26,6 +26,16 @@ const SLIDES = [
     title: 'Advancing Academic Excellence and Global Learning',
     text: 'Bridging academia and industry through national & international conferences, student seminars, technical training, and journal publications. Empowering learners and faculty to innovate, publish, and lead.',
     primaryBtn: { label: 'Explore Education', to: '/education', icon: 'arrow' },
+    secondaryBtn: { label: 'Our Initiatives', href: '#programs' },
+  },
+  {
+    id: 'sports',
+    video: '/sports-video.mp4',
+    pillIcon: 'trophy',
+    pillText: 'Sports · Games · Athletics',
+    title: 'Empowering Sports and Games at KAR IES',
+    text: 'Bringing back the glory of physical presence in games and sports. Meritorious sportspersons are identified, trained and sponsored to compete at State, National and International levels.',
+    primaryBtn: { label: 'Explore Sports', to: '/sports', icon: 'arrow' },
     secondaryBtn: { label: 'Our Initiatives', href: '#programs' },
   },
 ]
