@@ -1,6 +1,5 @@
 import { EDU_SERVICES, APPROACH } from '../data'
 import { PageHero, SectionHead, FeatureCard, Reveal, JoinCTA } from '../components/Common'
-import { EducationArt, BridgeArt } from '../components/Art'
 import Icon from '../components/Icon'
 import { FORM_URL } from '../config'
 
@@ -11,7 +10,7 @@ export default function Education() {
         crumb="Education"
         title="Empowering Education at KAR IES"
         text="KAR IES is committed to advancing academic excellence, professional growth, and collaborative learning for students, educators, and institutions."
-        Art={EducationArt}
+        video="/education-video.mp4"
       />
 
       <section className="section">
@@ -26,7 +25,7 @@ export default function Education() {
       <section className="section tinted">
         <div className="container two-col">
           <Reveal>
-            <BridgeArt />
+            <img src="/education-hero.jpg" alt="Bridging Academia and Industry" className="feature-banner-img" />
           </Reveal>
           <Reveal delay={120}>
             <h2 className="h2">Bridging Academia and Industry</h2>

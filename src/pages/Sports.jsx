@@ -1,6 +1,5 @@
 import { SPORTS_SERVICES, DISCIPLINES, PATHWAY } from '../data'
 import { PageHero, SectionHead, FeatureCard, Reveal, JoinCTA } from '../components/Common'
-import { SportsArt } from '../components/Art'
 import Icon from '../components/Icon'
 
 export default function Sports() {
@@ -10,7 +9,7 @@ export default function Sports() {
         crumb="Sports"
         title="Empowering Sports and Games at KAR IES"
         text="KAR IES is committed to advancing the growth in Sports and Games. Our aim is to bring back the glory of physical presence in games and sports thus helping the youth to be stronger, healthy and contribute to the National by exceling. The meritorious Sports and Games Personnel will be identified, trained and sponsored to participate in State, National and International Levels."
-        Art={SportsArt}
+        image="/sports-hero.jpg"
       />
 
       <section className="section">

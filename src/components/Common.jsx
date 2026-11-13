@@ -22,11 +22,18 @@ export function SectionHead({ title, text, center = false }) {
   )
 }
 
-export function PageHero({ title, text, Art, crumb }) {
+export function PageHero({ title, text, Art, image, video, isCutout = false, crumb }) {
   return (
-    <section className="page-hero">
-      <div className="orb orb-a" /><div className="orb orb-b" />
-      <div className="container page-hero-inner">
+    <section className={`page-hero ${video ? 'page-hero-with-video hero-with-video' : ''}`}>
+      {video && (
+        <>
+          <video className="hero-video" autoPlay loop muted playsInline>
+            <source src={video} type="video/mp4" />
+          </video>
+          <div className="hero-video-overlay" />
+        </>
+      )}
+      <div className={`container page-hero-inner ${video ? 'page-hero-center' : ''}`}>
         <div className="page-hero-copy">
           <nav className="crumbs" aria-label="Breadcrumb">
             <Link to="/">Home</Link><span>/</span><span aria-current="page">{crumb}</span>
@@ -34,7 +41,12 @@ export function PageHero({ title, text, Art, crumb }) {
           <h1>{title}</h1>
           <p>{text}</p>
         </div>
-        {Art && <div className="page-hero-art"><Art /></div>}
+        {image && !video && (
+          <div className="page-hero-media">
+            <img src={image} alt={title} className={`page-hero-img ${isCutout ? 'page-hero-cutout' : ''}`} />
+          </div>
+        )}
+        {Art && !image && !video && <div className="page-hero-art"><Art /></div>}
       </div>
       <Wave />
     </section>

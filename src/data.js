@@ -25,16 +25,19 @@ export const PILLARS = [
     icon: 'cap', title: 'Innovative Training & Seminars',
     text: 'Delivering technical training and student seminars to nurture future professionals.',
     to: '/education',
+    image: '/education-hero.jpg',
   },
   {
     icon: 'trophy', title: 'Games, Sports and Cultural Talent Development',
     text: 'Fostering growth through corporate tournaments, Marathon Runs, body building and Weight lifting Championships thus empowering young sportspersons.',
     to: '/sports',
+    image: '/sports-hero.jpg',
   },
   {
     icon: 'globe', title: 'Empowering Conferences',
     text: 'Organizing impactful national and international conferences for learning and networking.',
     to: '/education',
+    image: '/conference.jpg',
   },
 ]
 

@@ -1,39 +1,132 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { FORM_URL } from '../config'
 import { PILLARS, INITIATIVES, SERVICES, STATS, MARQUEE, AUDIENCE, PATHWAY } from '../data'
 import { Reveal, SectionHead, Marquee, Stat, FeatureCard, JoinCTA, Wave } from '../components/Common'
-import { HeroArt, EducationArt, SportsArt } from '../components/Art'
 import Icon from '../components/Icon'
 
 const TABS = ['All', 'Education', 'Sports', 'Corporate & CSR']
 
+const SLIDES = [
+  {
+    id: 'sports',
+    video: '/hero-video.mp4',
+    pillIcon: 'star',
+    pillText: 'Academic · Sports · Athletics',
+    title: 'Empowering Knowledge, Innovation, and Sportsmanship',
+    text: 'Creating meaningful platforms for learning, collaboration, participation, conduction and growth across Academic, Sports and Athletic fields. Reviving physical activities and conventional learning to bring back healthy, glorious practices.',
+    primaryBtn: { label: 'Contact Us', href: FORM_URL, icon: 'arrow' },
+    secondaryBtn: { label: 'Explore Programs', href: '#programs' },
+  },
+  {
+    id: 'education',
+    video: '/education-video.mp4',
+    pillIcon: 'cap',
+    pillText: 'Higher Education · Conferences · Research',
+    title: 'Advancing Academic Excellence and Global Learning',
+    text: 'Bridging academia and industry through national & international conferences, student seminars, technical training, and journal publications. Empowering learners and faculty to innovate, publish, and lead.',
+    primaryBtn: { label: 'Explore Education', to: '/education', icon: 'arrow' },
+    secondaryBtn: { label: 'Our Initiatives', href: '#programs' },
+  },
+]
+
 function Hero() {
+  const [current, setCurrent] = useState(0)
+  const [isPaused, setIsPaused] = useState(false)
+
+  const nextSlide = () => setCurrent((c) => (c + 1) % SLIDES.length)
+  const prevSlide = () => setCurrent((c) => (c - 1 + SLIDES.length) % SLIDES.length)
+
+  useEffect(() => {
+    if (isPaused) return
+    const timer = setInterval(() => {
+      setCurrent((c) => (c + 1) % SLIDES.length)
+    }, 8000)
+    return () => clearInterval(timer)
+  }, [isPaused])
+
+  const slide = SLIDES[current]
+
   return (
-    <section className="hero" id="home">
-      <div className="orb orb-a" /><div className="orb orb-b" /><div className="orb orb-c" />
-      <div className="container hero-inner">
-        <div className="hero-copy">
-          <span className="pill"><Icon name="star" size={14} /> Academic · Sports · Athletics</span>
-          <h1>Empowering Knowledge, Innovation, and Sportsmanship</h1>
-          <p>
-            Creating meaningful platforms for learning, collaboration, participation, conduction and growth across
-            Academic, Sports and Athletic fields. Reviving physical activities and conventional learning are the prime
-            targets to bring back the Glorious Practices that certainly helped us to live healthily.
-          </p>
+    <section
+      className="hero hero-with-video"
+      id="home"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+    >
+      {SLIDES.map((s, i) => (
+        <video
+          key={s.id}
+          className={`hero-video ${current === i ? 'hero-video-active' : ''}`}
+          autoPlay
+          loop
+          muted
+          playsInline
+        >
+          <source src={s.video} type="video/mp4" />
+        </video>
+      ))}
+
+      <div className="hero-video-overlay" />
+
+      <button
+        type="button"
+        className="hero-nav-arrow hero-nav-prev"
+        onClick={prevSlide}
+        aria-label="Previous slide"
+      >
+        <Icon name="chevronLeft" size={26} />
+      </button>
+
+      <button
+        type="button"
+        className="hero-nav-arrow hero-nav-next"
+        onClick={nextSlide}
+        aria-label="Next slide"
+      >
+        <Icon name="chevronRight" size={26} />
+      </button>
+
+      <div className="container hero-inner hero-center">
+        <div className="hero-copy hero-slide-copy" key={current}>
+          <span className="pill"><Icon name={slide.pillIcon} size={14} /> {slide.pillText}</span>
+          <h1>{slide.title}</h1>
+          <p>{slide.text}</p>
           <div className="hero-actions">
-            <a className="btn btn-light" href={FORM_URL}>Contact Us <Icon name="arrow" size={18} /></a>
-            <a className="btn btn-ghost" href="#programs">Explore programs</a>
+            {slide.primaryBtn.to ? (
+              <Link className="btn btn-light" to={slide.primaryBtn.to}>
+                {slide.primaryBtn.label} <Icon name="arrow" size={18} />
+              </Link>
+            ) : (
+              <a className="btn btn-light" href={slide.primaryBtn.href}>
+                {slide.primaryBtn.label} <Icon name="arrow" size={18} />
+              </a>
+            )}
+            {slide.secondaryBtn.to ? (
+              <Link className="btn btn-ghost" to={slide.secondaryBtn.to}>
+                {slide.secondaryBtn.label}
+              </Link>
+            ) : (
+              <a className="btn btn-ghost" href={slide.secondaryBtn.href}>
+                {slide.secondaryBtn.label}
+              </a>
+            )}
           </div>
         </div>
-        <div className="hero-visual">
-          <HeroArt />
-          <span className="chip chip-1"><Icon name="trophy" size={22} /></span>
-          <span className="chip chip-2"><Icon name="globe" size={22} /></span>
-          <span className="chip chip-3"><Icon name="medal" size={22} /></span>
-          <span className="chip chip-4"><Icon name="users" size={22} /></span>
-        </div>
       </div>
+
+      <div className="hero-dots" role="tablist" aria-label="Hero slide navigation">
+        {SLIDES.map((s, i) => (
+          <button
+            key={s.id}
+            type="button"
+            className={`hero-dot ${current === i ? 'active' : ''}`}
+            onClick={() => setCurrent(i)}
+            aria-label={`Slide ${i + 1}: ${s.pillText}`}
+          />
+        ))}
+      </div>
+
       <Wave />
     </section>
   )
@@ -72,20 +165,46 @@ function Initiatives() {
   )
 }
 
+function MarathonFeature() {
+  return (
+    <section className="section">
+      <div className="container two-col">
+        <Reveal>
+          <img src="/marathon.jpg" alt="City Marathons" className="feature-banner-img" />
+        </Reveal>
+        <Reveal delay={120}>
+          <span className="pill pill-tint"><Icon name="activity" size={16} /> Flagship Sports Initiative</span>
+          <h2 className="h2">City Marathons in Bengaluru & Hyderabad</h2>
+          <p className="lead">
+            Bringing communities, colleges, and corporates together through professionally organized city marathons.
+            Encouraging active, healthy lifestyles while recognizing exceptional athletic talent with cash prizes and national recognition.
+          </p>
+          <ul className="ticks">
+            <li><Icon name="check" size={18} />State, National and International qualification stages</li>
+            <li><Icon name="check" size={18} />Corporate Social Responsibility (CSR) participation and sponsorships</li>
+            <li><Icon name="check" size={18} />Grassroots talent identification in rural and urban institutions</li>
+          </ul>
+          <Link className="btn btn-primary" to="/sports">Explore sports & marathons <Icon name="arrow" size={18} /></Link>
+        </Reveal>
+      </div>
+    </section>
+  )
+}
+
 function Split() {
   return (
     <section className="section tinted">
       <div className="container split-grid">
         <Reveal className="split-card">
-          <EducationArt />
-          <h3>Education</h3>
+          <img src="/education-hero.jpg" alt="Education" className="split-card-img" />
+          <h3>Education & Academic Growth</h3>
           <p>Conferences, training, journals, library networks and institutional tie-ups that connect academia with industry.</p>
           <Link className="link-arrow" to="/education">Explore education <Icon name="arrow" size={18} /></Link>
         </Reveal>
         <Reveal delay={120} className="split-card">
-          <SportsArt />
-          <h3>Sports & Games</h3>
-          <p>Corporate tournaments, marathons, championships and a clear pathway for rural and budding talent.</p>
+          <img src="/sports-hero.jpg" alt="Sports & Games" className="split-card-img" />
+          <h3>Sports & Athletic Excellence</h3>
+          <p>Corporate tournaments, championships and a clear pathway for rural and budding talent to reach the podium.</p>
           <Link className="link-arrow" to="/sports">Explore sports <Icon name="arrow" size={18} /></Link>
         </Reveal>
       </div>
@@ -121,10 +240,17 @@ export default function Home() {
       <section className="container pillars">
         {PILLARS.map((p, i) => (
           <Reveal key={p.title} delay={i * 120} as="article" className="card pillar">
-            <span className="icon-bubble"><Icon name={p.icon} size={26} /></span>
-            <h3>{p.title}</h3>
-            <p>{p.text}</p>
-            <Link className="link-arrow" to={p.to}>Learn more <Icon name="arrow" size={18} /></Link>
+            {p.image && (
+              <div className="pillar-img-wrap">
+                <img src={p.image} alt={p.title} className="pillar-img" />
+              </div>
+            )}
+            <div className="pillar-body">
+              <span className="icon-bubble"><Icon name={p.icon} size={24} /></span>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+              <Link className="link-arrow" to={p.to}>Learn more <Icon name="arrow" size={18} /></Link>
+            </div>
           </Reveal>
         ))}
       </section>
@@ -136,6 +262,7 @@ export default function Home() {
       </section>
 
       <Initiatives />
+      <MarathonFeature />
       <Split />
       <Pathway />
 
