@@ -221,12 +221,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 16px;
+  gap: 10px;
   max-width: 860px;
   margin-inline: auto;
 }
 .hero-first-run-slide .hero-slide-title {
-  font-size: clamp(2.3rem, 5vw, 3.8rem);
+  font-size: clamp(2rem, 4.2vw, 3.2rem);
   font-weight: 900;
   line-height: 1.05;
   color: #ffffff;
@@ -237,25 +237,60 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .hero-first-run-slide .first-run-subtitle {
   display: inline-block;
-  margin-top: 6px;
+  margin-top: 4px;
   background: linear-gradient(90deg, #ff7a00, #ff9e00);
   color: #ffffff;
-  padding: 4px 16px;
-  font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+  padding: 3px 14px;
+  font-size: clamp(1rem, 1.8vw, 1.35rem);
   font-weight: 900;
-  border-radius: 8px;
+  border-radius: 6px;
   transform: skewX(-6deg);
   width: fit-content;
   box-shadow: 0 4px 15px rgba(255, 122, 0, 0.4);
 }
+.hero-first-run-slide .first-run-tagline {
+  font-size: 1rem;
+  margin: 0;
+}
 .hero-first-run-slide .first-run-countdown {
-  margin-block: 4px;
+  margin-block: 2px;
+  padding: 10px 18px;
+  gap: 14px;
+}
+.hero-first-run-slide .countdown-unit {
+  min-width: 44px;
+}
+.hero-first-run-slide .unit-value {
+  font-size: 1.55rem;
+}
+.hero-first-run-slide .unit-label {
+  font-size: 0.68rem;
+  margin-top: 2px;
+}
+.hero-first-run-slide .countdown-separator {
+  font-size: 1.25rem;
+  margin-bottom: 8px;
 }
 .hero-first-run-slide .first-run-highlights {
   justify-content: center;
+  gap: 10px;
+}
+.hero-first-run-slide .highlight-pill {
+  padding: 7px 13px;
+  gap: 9px;
+  border-radius: 12px;
+}
+.hero-first-run-slide .highlight-pill strong {
+  font-size: 1.02rem;
 }
 .hero-first-run-slide .first-run-meta-row {
   justify-content: center;
+  gap: 14px;
+  margin-top: 2px;
+}
+.hero-first-run-slide .first-run-register-btn {
+  padding: 11px 24px;
+  font-size: 0.95rem;
 }
 .hero-with-video .hero-inner {
   z-index: 3;
@@ -869,6 +904,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--b
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
 
 
 
