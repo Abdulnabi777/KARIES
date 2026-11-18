@@ -35,6 +35,9 @@ const P = {
   close: <><path d="M18 6 6 18" /><path d="m6 6 12 12" /></>,
   up: <path d="m18 15-6-6-6 6" />,
   star: <path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />,
+  clock: <><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></>,
+  calendar: <><rect x="3" y="4" width="18" height="18" rx="2" ry="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></>,
+  runner: <><circle cx="13.5" cy="4.5" r="2.5" /><path d="m5 17 4-3 3 2 4-5" /><path d="m8 11 3.5-3.5 3 2 4.5-2" /><path d="m11 18 2 4" /></>,
 }
 
 export default function Icon({ name, size = 24, className = '', strokeWidth = 1.8 }) {

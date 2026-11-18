@@ -1,6 +1,7 @@
 import { SPORTS_SERVICES, DISCIPLINES, PATHWAY } from '../data'
 import { PageHero, SectionHead, FeatureCard, Reveal, JoinCTA } from '../components/Common'
 import Icon from '../components/Icon'
+import { FORM_URL } from '../config'
 
 export default function Sports() {
   return (
@@ -33,6 +34,26 @@ export default function Sports() {
       </section>
 
       <section className="section">
+        <div className="container two-col">
+          <Reveal>
+            <img src="/sports-hero.jpg" alt="Nurturing Sporting Excellence" className="feature-banner-img" />
+          </Reveal>
+          <Reveal delay={120}>
+            <h2 className="h2">Nurturing Sporting Excellence</h2>
+            <p className="lead">
+              KAR IES identifies, trains, and sponsors promising talent from grassroots to elite competitive levels.
+            </p>
+            <ul className="ticks">
+              <li><Icon name="check" size={18} />Identification of talent in rural and backward areas</li>
+              <li><Icon name="check" size={18} />State, National and International competition sponsorships</li>
+              <li><Icon name="check" size={18} />Corporate tournaments, Marathons and championships</li>
+            </ul>
+            <a className="btn btn-primary" href={FORM_URL}>Register for Sports Programs</a>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section">
         <div className="container">
           <SectionHead center title="The athlete pathway" text="Identified, trained and sponsored to compete at State, National and International levels." />
           <div className="pathway">
@@ -52,7 +73,7 @@ export default function Sports() {
 
       <section className="section tinted">
         <div className="container narrow">
-          <SectionHead center title="Our Approach" text="At KAR IES, education goes beyond classrooms. By focusing on both academic rigor and practical exposure, we help students and professionals become confident contributors to society and industry." />
+          <SectionHead center title="Our Approach" text="At KAR IES, physical education and sports training go hand-in-hand with character building. We empower young athletes with world-class mentorship, sponsorships, and exposure." />
         </div>
       </section>
 
