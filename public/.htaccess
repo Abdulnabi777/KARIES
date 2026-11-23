@@ -1,9 +1,18 @@
 AddType application/javascript .js .mjs
 AddType text/css .css
 
+RedirectMatch 404 /\.git
+
+<IfModule mod_headers.c>
+  <Files "index.html">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </Files>
+</IfModule>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+  RewriteRule ^(assets/|.*\.(js|css|png|jpg|jpeg|svg|mp4|ico|woff2?)$) - [L]
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
