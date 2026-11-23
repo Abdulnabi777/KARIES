@@ -225,14 +225,12 @@ function Hero() {
 
             {/* Meta Row & Action */}
             <div className="first-run-meta-row">
-              <a
+              <Link
                 className="btn first-run-register-btn"
-                href={FORM_URL}
-                target="_blank"
-                rel="noreferrer"
+                to="/register"
               >
                 REGISTER NOW <Icon name="arrow" size={18} />
-              </a>
+              </Link>
               <div className="first-run-event-info">
                 <div className="info-chip">
                   <Icon name="calendar" size={16} />
