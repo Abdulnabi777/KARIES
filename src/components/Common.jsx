@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useState } from 'react'
 import { useInView, useCountUp } from '../hooks'
-import { FORM_URL } from '../config'
 import Icon from './Icon'
 
 export function Reveal({ as: Tag = 'div', delay = 0, className = '', children, ...rest }) {
@@ -124,7 +123,7 @@ export function JoinCTA() {
             At KAR IES, hundreds of students, professionals, and institutions benefit from our programs each year.
             Become part of a dynamic network dedicated to academic excellence, skill development, and sportsmanship.
           </p>
-          <a className="btn btn-light pulse" href={FORM_URL}>Start Your Journey <Icon name="arrow" size={18} /></a>
+          <Link className="btn btn-light pulse" to="/register">Start Your Journey <Icon name="arrow" size={18} /></Link>
         </Reveal>
       </div>
     </section>

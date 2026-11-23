@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { FORM_URL } from '../config'
 import { PILLARS, INITIATIVES, SERVICES, STATS, MARQUEE, AUDIENCE, PATHWAY } from '../data'
 import { Reveal, SectionHead, Marquee, Stat, FeatureCard, JoinCTA, Wave } from '../components/Common'
 import Icon from '../components/Icon'
@@ -16,7 +15,7 @@ const SLIDES = [
     title: 'First Run for Empowerment',
     subtitle: 'Run • Stay Healthy • Build a Stronger You',
     text: '10K & 5K competitive runs with 1st & 2nd cash prizes for all age groups. Scheduled on 10 January 2027 in Bangalore.',
-    primaryBtn: { label: 'Register Now', href: FORM_URL, icon: 'arrow' },
+    primaryBtn: { label: 'Register Now', to: '/register', icon: 'arrow' },
     secondaryBtn: { label: 'Event Details', href: '#programs' },
   },
   {
@@ -26,7 +25,7 @@ const SLIDES = [
     pillText: 'Academic · Sports · Athletics',
     title: 'Empowering Knowledge, Innovation, and Sportsmanship',
     text: 'Creating meaningful platforms for learning, collaboration, participation, conduction and growth across Academic, Sports and Athletic fields. Reviving physical activities and conventional learning to bring back healthy, glorious practices.',
-    primaryBtn: { label: 'Contact Us', href: FORM_URL, icon: 'arrow' },
+    primaryBtn: { label: 'Contact Us', to: '/contact', icon: 'arrow' },
     secondaryBtn: { label: 'Explore Programs', href: '#programs' },
   },
   {

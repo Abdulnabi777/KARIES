@@ -4,6 +4,7 @@ export const NAV = [
   { label: 'Sports', to: '/sports' },
   { label: 'About', to: '/about' },
   { label: 'Contact', to: '/contact' },
+  { label: 'Register', to: '/register' },
   { label: 'My Account', to: '/account' },
 ]
 

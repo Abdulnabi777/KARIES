@@ -7,3 +7,4 @@ dist - Copy/
 .env
 .env.local
 .vercel/
+.env.*.local

@@ -6,6 +6,7 @@ import Sports from './pages/Sports'
 import About from './pages/About'
 import Contact from './pages/Contact'
 import Account from './pages/Account'
+import Registration from './pages/Registration'
 
 export default function App() {
   const { pathname } = useLocation()
@@ -21,6 +22,7 @@ export default function App() {
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/account" element={<Account />} />
+          <Route path="/register" element={<Registration />} />
           <Route path="*" element={<Home />} />
         </Routes>
       </main>
