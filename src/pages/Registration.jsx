@@ -43,14 +43,17 @@ function validateForm(form) {
   if (!form.date_of_birth) {
     errors.date_of_birth = 'Enter your date of birth.'
   } else {
-    const birthDate = new Date(`${form.date_of_birth}T00:00:00`)
+    const [y, m, d] = form.date_of_birth.split('-').map(Number)
+    const birthDate = new Date(y, m - 1, d)
     const today = new Date()
     today.setHours(0, 0, 0, 0)
-    if (
-      Number.isNaN(birthDate.getTime())
-      || birthDate.toISOString().slice(0, 10) !== form.date_of_birth
-      || birthDate > today
-    ) {
+
+    const isRealDate =
+      birthDate.getFullYear() === y &&
+      birthDate.getMonth() === m - 1 &&
+      birthDate.getDate() === d
+
+    if (!isRealDate || y < 1900 || birthDate > today) {
       errors.date_of_birth = 'Enter a valid date that is not in the future.'
     }
   }
@@ -206,15 +209,16 @@ export default function Registration() {
 
               <label htmlFor="gender">
                 Gender
-                <select
-                  id="gender"
-                  name="gender"
-                  value={form.gender}
-                  onChange={updateField}
-                  aria-invalid={Boolean(errors.gender)}
-                  aria-describedby={errors.gender ? 'gender-error' : undefined}
-                  required
+                <select 
+                id="gender" 
+                name="gender" 
+                value={form.gender} 
+                onChange={updateField}
+                aria-invalid={Boolean(errors.gender)}
+                aria-describedby={errors.gender ? 'gender-error' : undefined}
+                required
                 >
+                  <option value="" disabled>Select gender</option>
                   <option value="Male">Male</option>
                   <option value="Female">Female</option>
                   <option value="Other">Other</option>
