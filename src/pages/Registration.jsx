@@ -219,7 +219,7 @@ export default function Registration() {
                 required
                 >
                   <option value="" disabled>Select gender</option>
-                  <option value="Male">Maledede</option>
+                  <option value="Male">Male</option>
                   <option value="Female">Female</option>
                   <option value="Other">Other</option>
                   <option value="Prefer not to say">Prefer not to say</option>
