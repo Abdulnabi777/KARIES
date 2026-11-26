@@ -292,78 +292,91 @@ function Hero() {
 function Initiatives() {
   const [tab, setTab] = useState('All')
   const list = tab === 'All' ? INITIATIVES : INITIATIVES.filter((i) => i.cat === tab)
+
+  const categoryHighlights = {
+    All: {
+      tag: 'Integrated Ecosystem',
+      headline: 'Empowering India across Academic, Sports & CSR Domains',
+      stats: '9+ Active Programs · State & National Impact',
+    },
+    Education: {
+      tag: 'Academic Rigor',
+      headline: 'Bridging Academia & Industry with Global Standards',
+      stats: 'Conferences · Free Seminars · Technical Workshops',
+    },
+    Sports: {
+      tag: 'Athletic Excellence',
+      headline: 'From Rural Grassroots to State, National & Global Podiums',
+      stats: 'City Marathons · Talent Hunts · Cash Prize Competitions',
+    },
+    'Corporate & CSR': {
+      tag: 'Corporate Social Responsibility',
+      headline: 'Transparent CSR Employee Welfare & Grant Models',
+      stats: 'Professional Tournaments · Social Impact Sponsorships',
+    },
+  }
+
+  const highlight = categoryHighlights[tab] || categoryHighlights['All']
+
   return (
-    <section className="section" id="programs">
+    <section className="section initiatives-section" id="programs">
       <div className="container">
-        <SectionHead
-          title="Our Signature Initiatives"
-          text="Discover the most valued services at KAR IES, designed to enrich learning and foster excellence in Academic, Games and Sports domains."
-        />
-        <div className="tabs" role="tablist" aria-label="Filter initiatives">
-          {TABS.map((t) => (
-            <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? 'active' : ''} onClick={() => setTab(t)}>
-              {t}
-            </button>
-          ))}
+        <div className="initiatives-header-wrap">
+          <SectionHead
+            center
+            title="Our Signature Initiatives"
+            text="Discover the most valued programs at KAR IES, designed to enrich learning, build leadership, and foster sporting excellence."
+          />
+
+          {/* Clean Segmented Tab Bar */}
+          <div className="initiatives-tabs-container">
+            <div className="initiatives-pill-tabs" role="tablist" aria-label="Filter initiatives">
+              {TABS.map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  role="tab"
+                  aria-selected={tab === t}
+                  className={`init-tab-btn ${tab === t ? 'active' : ''}`}
+                  onClick={() => setTab(t)}
+                >
+                  {t}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
-        <ul className="initiatives" key={tab}>
+
+        {/* Dynamic Context Banner for High Visual Appeal */}
+        <div className="initiatives-spotlight-bar">
+          <div className="spotlight-badge">
+            <Icon name="star" size={16} /> {highlight.tag}
+          </div>
+          <h4 className="spotlight-title">{highlight.headline}</h4>
+          <span className="spotlight-stats">{highlight.stats}</span>
+        </div>
+
+        {/* Interactive Initiatives Grid */}
+        <div className="initiatives-creative-grid" key={tab}>
           {list.map((it, i) => (
-            <li key={it.text} style={{ '--i': i }}>
-              <span className="icon-bubble sm"><Icon name={it.icon} size={20} /></span>
-              <div>
-                <small>{it.cat}</small>
+            <div key={it.text} className="init-card-creative" style={{ '--i': i }}>
+              <div className="init-card-icon-wrap">
+                <span className="init-icon-bubble">
+                  <Icon name={it.icon} size={22} />
+                </span>
+                <span className="init-cat-pill">{it.cat}</span>
+              </div>
+              <div className="init-card-text">
                 <p>{it.text}</p>
               </div>
-            </li>
+              <div className="init-card-footer">
+                <span className="init-bullet">
+                  <Icon name="check" size={14} /> KAR IES Certified Program
+                </span>
+              </div>
+            </div>
           ))}
-        </ul>
-      </div>
-    </section>
-  )
-}
-
-function MarathonFeature() {
-  return (
-    <section className="section">
-      <div className="container two-col">
-        <Reveal>
-          <img src="/marathon.jpg" alt="City Marathons" className="feature-banner-img" />
-        </Reveal>
-        <Reveal delay={120}>
-          <span className="pill pill-tint"><Icon name="activity" size={16} /> Flagship Sports Initiative</span>
-          <h2 className="h2">City Marathons in Bengaluru & Hyderabad</h2>
-          <p className="lead">
-            Bringing communities, colleges, and corporates together through professionally organized city marathons.
-            Encouraging active, healthy lifestyles while recognizing exceptional athletic talent with cash prizes and national recognition.
-          </p>
-          <ul className="ticks">
-            <li><Icon name="check" size={18} />State, National and International qualification stages</li>
-            <li><Icon name="check" size={18} />Corporate Social Responsibility (CSR) participation and sponsorships</li>
-            <li><Icon name="check" size={18} />Grassroots talent identification in rural and urban institutions</li>
-          </ul>
-          <Link className="btn btn-primary" to="/sports">Explore sports & marathons <Icon name="arrow" size={18} /></Link>
-        </Reveal>
-      </div>
-    </section>
-  )
-}
-
-function Split() {
-  return (
-    <section className="section tinted">
-      <div className="container split-grid">
-        <Reveal className="split-card">
-          <img src="/education-hero.jpg" alt="Education" className="split-card-img" />
-          <h3>Education & Academic Growth</h3>
-          <p>Conferences, training, journals, library networks and institutional tie-ups that connect academia with industry.</p>
-          <Link className="link-arrow" to="/education">Explore education <Icon name="arrow" size={18} /></Link>
-        </Reveal>
-        <Reveal delay={120} className="split-card">
-          <img src="/sports-hero.jpg" alt="Sports & Games" className="split-card-img" />
-          <h3>Sports & Athletic Excellence</h3>
-          <p>Corporate tournaments, championships and a clear pathway for rural and budding talent to reach the podium.</p>
-          <Link className="link-arrow" to="/sports">Explore sports <Icon name="arrow" size={18} /></Link>
-        </Reveal>
+        </div>
       </div>
     </section>
   )
@@ -388,12 +401,145 @@ function Pathway() {
   )
 }
 
+function EventHighlights() {
+  const eventData = {
+    title: 'BENGALURU RUN FOR EMPOWERMENT',
+    subtitle: 'Run • Stay Healthy • Build a Stronger You',
+    organizer: 'Organized by KAR IES',
+    badge: 'Registrations Open',
+    timing: '5:30 am – 10:30 am',
+    date: 'Sunday, January 10, 2027',
+    venue: 'Bengaluru, Karnataka',
+    image: '/bengaluru-run-poster.jpg',
+    distances: '5K & 10K Runs',
+    description:
+      "Join us for New Year's First Run! A run for empowerment designed to build endurance, promote wellness, and award 1st & 2nd cash prizes across all categories.",
+  }
+
+  return (
+    <section className="section event-highlight-section" id="events">
+      <div className="container">
+        {/* Section Header */}
+        <div className="section-title-clean">
+          <span className="kicker-clean">FEATURED EVENTS</span>
+          <h3>Upcoming Runs & Championships</h3>
+          <p className="muted-clean">
+            Accredited events designed for students, athletes, and fitness enthusiasts. Click <strong>View Details</strong> to see full race info and complete amenities.
+          </p>
+        </div>
+
+        {/* Dual Grid: Featured Live Event + Empty Upcoming Event Placeholder */}
+        <div className="events-catalog-grid dual-card-grid">
+          {/* Main Bengaluru Run Event Card */}
+          <div className="anvanta-event-card active-live-card">
+            <div className="event-card-media poster-media-frame">
+              <img
+                src={eventData.image}
+                alt={eventData.title}
+                className="event-card-img poster-aspect"
+              />
+              <span className="event-status-pill open">{eventData.badge}</span>
+              <span className="event-dist-tag">{eventData.distances}</span>
+            </div>
+
+            <div className="event-card-content">
+              <div className="event-header-row">
+                <h4 className="event-card-title">{eventData.title}</h4>
+                <span className="event-card-org">{eventData.organizer}</span>
+              </div>
+
+              <div className="event-card-meta-line">
+                <span className="meta-line-item">
+                  <Icon name="calendar" size={15} />
+                  <span><strong>Date:</strong> {eventData.date}</span>
+                </span>
+                <span className="meta-line-item">
+                  <Icon name="clock" size={15} />
+                  <span><strong>Timing:</strong> {eventData.timing}</span>
+                </span>
+                <span className="meta-line-item">
+                  <Icon name="pin" size={15} />
+                  <span><strong>Venue:</strong> {eventData.venue}</span>
+                </span>
+              </div>
+
+              <div className="event-card-action">
+                <Link
+                  to="/events/bengaluru-run"
+                  className="btn-view-details"
+                  aria-label="View Details & Inclusions"
+                >
+                  <span className="arrow-circle">
+                    <Icon name="arrow" size={15} />
+                  </span>
+                  View Details & Inclusions
+                </Link>
+
+                <Link to="/register" className="btn-quick-reg-pill">
+                  Register Now <Icon name="arrow" size={14} />
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          {/* Empty / Upcoming Event Card Placeholder */}
+          <div className="anvanta-event-card empty-upcoming-card">
+            <div className="event-card-media empty-media-frame">
+              <div className="empty-card-visual">
+                <span className="upcoming-pulse-icon">
+                  <Icon name="calendar" size={36} />
+                </span>
+                <span className="upcoming-glow-ring" />
+              </div>
+              <span className="event-status-pill upcoming">Coming Soon</span>
+              <span className="event-dist-tag">Upcoming 2027</span>
+            </div>
+
+            <div className="event-card-content empty-content-body">
+              <div className="event-header-row">
+                <h4 className="event-card-title">NEW EVENT ANNOUNCEMENT</h4>
+                <span className="event-card-org">KAR IES Sports & Education Series</span>
+              </div>
+
+              <p className="empty-card-text">
+                We are finalizing our next state & national level athletic tournament and academic conclave. Dates, venue route maps, and registrations will be revealed here soon!
+              </p>
+
+              <div className="event-card-meta-line empty-meta-strip">
+                <span className="meta-line-item">
+                  <Icon name="calendar" size={15} />
+                  <span><strong>Date:</strong> To Be Announced</span>
+                </span>
+                <span className="meta-line-item">
+                  <Icon name="pin" size={15} />
+                  <span><strong>Locations:</strong> Hyderabad / Bengaluru</span>
+                </span>
+              </div>
+
+              <div className="event-card-action">
+                <Link to="/contact" className="btn-notify-upcoming">
+                  <Icon name="megaphone" size={15} />
+                  Get Notified First
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 export default function Home() {
   return (
     <>
       <Hero />
       <Marquee items={MARQUEE} />
 
+      {/* Featured Event Highlight matching Anvanta format & clean UI */}
+      <EventHighlights />
+
+      {/* KAR IES Core Pillars */}
       <section className="container pillars">
         {PILLARS.map((p, i) => (
           <Reveal key={p.title} delay={i * 120} as="article" className="card pillar">
@@ -412,41 +558,20 @@ export default function Home() {
         ))}
       </section>
 
+      {/* Stats Counter */}
       <section className="stats">
         <div className="container stats-grid">
           {STATS.map((s) => <Stat key={s.label} {...s} />)}
         </div>
       </section>
 
+      {/* Distinct Signature Initiatives */}
       <Initiatives />
-      <MarathonFeature />
-      <Split />
+
+      {/* Talent Pathway */}
       <Pathway />
 
-      <section className="section tinted">
-        <div className="container">
-          <SectionHead center title="Be in Demand with Our Professional Services" text="Explore our core initiatives designed to empower, educate, and inspire institutions, professionals, and students." />
-          <div className="grid grid-5">
-            {SERVICES.map((s, i) => <FeatureCard key={s.title} {...s} delay={i * 90} />)}
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <SectionHead center title="Who we work with" text="Programs shaped around the people who take part in them." />
-          <div className="audience">
-            {AUDIENCE.map((a, i) => (
-              <Reveal key={a.title} delay={i * 80} className="aud">
-                <span className="icon-bubble"><Icon name={a.icon} size={24} /></span>
-                <h3>{a.title}</h3>
-                <p>{a.text}</p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
+      {/* Final Join CTA */}
       <JoinCTA />
     </>
   )

@@ -11,15 +11,14 @@ export default function Contact() {
 
   const submit = (e) => {
     e.preventDefault()
-    // TODO: connect to your backend / email service here (form data is in `form`).
+    // Open user's email client directly with pre-filled details to bd@karies.in
+    const subject = encodeURIComponent(`Inquiry from ${form.name || 'Website Visitor'} - ${form.interest}`)
+    const body = encodeURIComponent(
+      `Name: ${form.name}\nEmail: ${form.email}\nPhone: ${form.phone || 'N/A'}\nInterest: ${form.interest}\n\nMessage:\n${form.message}`
+    )
+    window.location.href = `mailto:${CONTACT.email}?subject=${subject}&body=${body}`
     setSent(true)
   }
-
-  const info = [
-    { icon: 'mail', label: 'Email', value: CONTACT.email || 'To be added' },
-    { icon: 'phone', label: 'Phone', value: CONTACT.phone || 'To be added' },
-    { icon: 'pin', label: 'Address', value: CONTACT.address || 'To be added' },
-  ]
 
   return (
     <>
@@ -28,12 +27,32 @@ export default function Contact() {
       <section className="section">
         <div className="container contact-grid">
           <Reveal className="contact-info">
-            {info.map((i) => (
-              <div key={i.label} className="info-row">
-                <span className="icon-bubble"><Icon name={i.icon} size={22} /></span>
-                <div><small>{i.label}</small><p>{i.value}</p></div>
+            <div className="info-row">
+              <span className="icon-bubble"><Icon name="mail" size={22} /></span>
+              <div>
+                <small>Email</small>
+                <p>
+                  <a href={`mailto:${CONTACT.email}`} className="contact-link">
+                    {CONTACT.email}
+                  </a>
+                </p>
               </div>
-            ))}
+            </div>
+
+            <div className="info-row">
+              <span className="icon-bubble"><Icon name="phone" size={22} /></span>
+              <div>
+                <small>Call Us</small>
+                <div className="phone-links-stack">
+                  {CONTACT.phones.map((p) => (
+                    <a key={p} href={`tel:${p}`} className="contact-link phone-chip">
+                      +91 {p}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+
             <a className="btn btn-primary" href={FORM_URL}>Open the customer information form</a>
           </Reveal>
 
@@ -42,7 +61,7 @@ export default function Contact() {
               <div className="sent">
                 <span className="icon-bubble lg"><Icon name="check" size={30} /></span>
                 <h3>Message ready, {form.name || 'friend'}!</h3>
-                <p>Thanks for reaching out. We will get back to you soon.</p>
+                <p>Opening your email client to send your message to {CONTACT.email}. You can also call us directly on any of our contact numbers.</p>
                 <button className="btn btn-primary" onClick={() => setSent(false)}>Send another</button>
               </div>
             ) : (

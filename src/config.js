@@ -1,8 +1,12 @@
-// Edit these values — they show up on the Contact page and in the footer.
+// Edit these values — they show up on the Contact page, Event page, and in the footer.
 export const FORM_URL = 'https://karies.in/form/customer-information-form/'
 
 export const CONTACT = {
-  email: '',   // e.g. 'info@karies.in'
-  phone: '',   // e.g. '+91 00000 00000'
-  address: '', // e.g. 'Bengaluru, Karnataka, India'
+  email: 'bd@karies.in',
+  phones: [
+    '9513256999',
+    '9482753007',
+    '7026012333',
+  ],
+  phone: '9513256999',
 }

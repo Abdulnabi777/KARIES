@@ -7,6 +7,7 @@ import About from './pages/About'
 import Contact from './pages/Contact'
 import Account from './pages/Account'
 import Registration from './pages/Registration'
+import EventDetails from './pages/EventDetails'
 
 export default function App() {
   const { pathname } = useLocation()
@@ -23,6 +24,8 @@ export default function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/account" element={<Account />} />
           <Route path="/register" element={<Registration />} />
+          <Route path="/events/bengaluru-run" element={<EventDetails />} />
+          <Route path="/event-details" element={<EventDetails />} />
           <Route path="*" element={<Home />} />
         </Routes>
       </main>

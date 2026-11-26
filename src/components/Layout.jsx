@@ -73,9 +73,16 @@ export function Footer() {
           <div>
             <h4>Get in touch</h4>
             <ul className="contact-list">
-              <li><Icon name="mail" size={18} />{CONTACT.email || 'Email to be added'}</li>
-              <li><Icon name="phone" size={18} />{CONTACT.phone || 'Phone to be added'}</li>
-              <li><Icon name="pin" size={18} />{CONTACT.address || 'Address to be added'}</li>
+              <li>
+                <Icon name="mail" size={18} />
+                <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+              </li>
+              {CONTACT.phones.map((phone) => (
+                <li key={phone}>
+                  <Icon name="phone" size={18} />
+                  <a href={`tel:${phone}`}>+91 {phone}</a>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
