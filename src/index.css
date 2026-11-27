@@ -2136,6 +2136,169 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--b
   .hero-nav-next { right: 14px !important; }
   .hero-dots { bottom: 75px; }
 }
+@media (max-width: 768px) {
+  .hero {
+    padding: 24px 0 78px;
+    background: #fff;
+  }
+  .hero-with-video {
+    background: #fff;
+  }
+  .hero-with-video .hero-video,
+  .hero-with-video .hero-video-overlay {
+    top: 24px;
+    left: 16px;
+    width: calc(100% - 32px);
+    height: calc(100% - 102px);
+    border-radius: 20px;
+  }
+  .hero-with-video .hero-video-overlay {
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+  }
+  .hero-with-video .hero-inner {
+    width: calc(100% - 32px);
+    max-width: 920px;
+    padding: clamp(18px, 5vw, 28px) clamp(14px, 4vw, 24px);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+  .hero-with-video .hero-copy,
+  .hero-first-run-slide {
+    width: 100%;
+    min-width: 0;
+  }
+  .hero-with-video .pill {
+    max-width: 100%;
+    justify-content: center;
+    text-align: center;
+    white-space: normal;
+  }
+  .hero-with-video .hero-copy h1 {
+    font-size: clamp(1.8rem, 7vw, 2.4rem);
+    overflow-wrap: anywhere;
+  }
+  .hero-with-video .hero-copy p {
+    max-width: 100%;
+    margin: 16px 0 22px;
+    overflow-wrap: anywhere;
+  }
+  .hero-with-video .hero-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero-with-video .hero-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .hero-first-run-slide {
+    gap: 12px;
+  }
+  .hero-first-run-slide .pill {
+    margin-bottom: 0;
+  }
+  .hero-first-run-slide .hero-slide-title {
+    font-size: clamp(1.8rem, 7.5vw, 2.5rem);
+  }
+  .hero-first-run-slide .first-run-countdown {
+    width: 100%;
+    max-width: 360px;
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  .hero-first-run-slide .countdown-grid {
+    flex: 1;
+    min-width: 0;
+    justify-content: space-between;
+    gap: clamp(3px, 1.5vw, 8px);
+  }
+  .hero-first-run-slide .first-run-countdown .countdown-unit {
+    min-width: 0;
+  }
+  .hero-first-run-slide .first-run-countdown .unit-value {
+    font-size: clamp(1.1rem, 5vw, 1.5rem);
+  }
+  .hero-first-run-slide .first-run-countdown .unit-label {
+    font-size: clamp(0.52rem, 2.2vw, 0.68rem);
+  }
+  .hero-first-run-slide .first-run-highlights {
+    width: 100%;
+    gap: 8px;
+  }
+  .hero-first-run-slide .highlight-pill {
+    max-width: 100%;
+    padding: 7px 10px;
+    gap: 7px;
+  }
+  .hero-first-run-slide .highlight-prizes {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+  .hero-first-run-slide .first-run-meta-row {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .hero-first-run-slide .first-run-register-btn {
+    align-self: center;
+    justify-content: center;
+    max-width: 100%;
+  }
+  .hero-first-run-slide .first-run-event-info {
+    justify-content: center;
+    gap: 8px;
+  }
+  .hero-first-run-slide .info-chip {
+    padding: 8px 10px;
+    font-size: clamp(0.65rem, 2.8vw, 0.8rem);
+  }
+  .hero-nav-arrow {
+    top: auto;
+    bottom: 10px;
+    width: 38px !important;
+    height: 38px !important;
+    transform: none;
+  }
+  .hero-nav-arrow:hover,
+  .hero-nav-arrow:active {
+    transform: scale(1.05);
+  }
+  .hero-first-run-active .hero-nav-prev,
+  .hero-nav-prev {
+    left: calc(50% - 90px) !important;
+    right: auto !important;
+  }
+  .hero-first-run-active .hero-nav-next,
+  .hero-nav-next {
+    right: calc(50% - 90px) !important;
+    left: auto !important;
+  }
+  .hero-dots {
+    bottom: 23px;
+    gap: 8px;
+  }
+  .hero-dot {
+    width: 10px;
+    height: 10px;
+    background: #c9c9c9;
+    border: 0;
+    box-shadow: none;
+  }
+  .hero-dot.active,
+  .hero-dot.active:hover {
+    width: 10px;
+    background: #f32972;
+    border: 0;
+    box-shadow: none;
+  }
+  .hero-with-video .wave {
+    display: none;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }

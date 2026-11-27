@@ -1,9 +1,10 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
-const ADMIN_EMAIL = "abdulnabi9257@gmail.com"; // Replace with where you want admin alerts
-const FROM_EMAIL = "KARIES <onboarding@resend.dev>"; // Replace with noreply@karies.in once domain is verified
 
+const ADMIN_EMAIL = "bd@karies.in";
+
+const FROM_EMAIL = "KARIES <ask@karies.in>";
 serve(async (req) => {
   try {
     const payload = await req.json();

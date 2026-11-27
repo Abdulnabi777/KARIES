@@ -106,7 +106,7 @@ function Hero() {
 
   return (
     <section
-      className="hero hero-with-video"
+      className={`hero hero-with-video ${slide.id === 'first-run' ? 'hero-first-run-active' : ''}`}
       id="home"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
