@@ -14,7 +14,7 @@ const SLIDES = [
     pillText: "New Year's First Run 2027 · Bangalore",
     title: 'First Run for Empowerment',
     subtitle: 'Run • Stay Healthy • Build a Stronger You',
-    text: '10K & 5K competitive runs with 1st & 2nd cash prizes for all age groups. Scheduled on 10 January 2027 in Bangalore.',
+    text: '10K & 5K competitive runs with 1st & 2nd cash prizes for all age groups. Scheduled on 18 April 2027 in Bangalore.',
     primaryBtn: { label: 'Register Now', to: '/register', icon: 'arrow' },
     secondaryBtn: { label: 'Event Details', href: '#programs' },
   },
@@ -64,8 +64,8 @@ function Hero() {
   const prevSlide = () => setCurrent((c) => (c - 1 + SLIDES.length) % SLIDES.length)
 
   useEffect(() => {
-    // Target: 10 January 2027 06:00:00 AM IST
-    const targetDate = new Date('2027-01-10T06:00:00+05:30').getTime()
+    // Target: 18 April 2027 06:00:00 AM IST
+    const targetDate = new Date('2027-04-18T06:00:00+05:30').getTime()
 
     const updateTimer = () => {
       const now = new Date().getTime()
@@ -234,7 +234,7 @@ function Hero() {
               <div className="first-run-event-info">
                 <div className="info-chip">
                   <Icon name="calendar" size={16} />
-                  <span>10 JANUARY 2027</span>
+                  <span>18 APRIL 2027</span>
                 </div>
                 <div className="info-chip">
                   <Icon name="pin" size={16} />
@@ -408,7 +408,7 @@ function EventHighlights() {
     organizer: 'Organized by KAR IES',
     badge: 'Registrations Open',
     timing: '5:30 am – 10:30 am',
-    date: 'Sunday, January 10, 2027',
+    date: 'Sunday, April 18, 2027',
     venue: 'Bengaluru, Karnataka',
     image: '/bengaluru-run-poster.jpg',
     distances: '5K & 10K Runs',

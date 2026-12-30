@@ -9,7 +9,7 @@ export default function EventDetails() {
     title: 'Bengaluru Run for Empowerment',
     subtitle: 'Your Next Personal Record Starts Here',
     tagline: 'Run • Stay Healthy • Build a Stronger You',
-    date: '10 January 2027',
+    date: '18 April 2027',
     dayTime: 'Sunday · 5:30 am – 10:30 am',
     location: 'Karnataka',
     venue: 'Bengaluru, Karnataka',
